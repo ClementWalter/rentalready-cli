@@ -1,6 +1,6 @@
 ---
 name: rentalready-cli
-description: "Read your RentalReady *owner* (host space) content from the terminal via the bundled `rr` command — property info, current-month KPIs (occupancy, net revenue, ADR, current guest), and the full reservations financial breakdown (rental revenue, commission, cleaning, platform/payment fees, tourist tax, net revenue) with per-period totals, filterable by platform and date. RentalReady's owner portal (pms.rentalready.io) is a server-rendered Django app behind a two-factor session login with NO owner-facing JSON API (the /api/v* DRF endpoints are manager-only and 403 for owners), so the CLI authenticates exactly like the owner's browser — reusing the Django `sessionid` cookie read straight from a locally logged-in Chromium browser (Chrome/Arc/Brave/Edge) by decrypting its cookie store with the macOS keychain key (the notion-cli trick) — and parses the host-space HTML into structured data. Every read command supports --json. Use when the user wants to read their RentalReady owner data: reservations, earnings/revenue, occupancy, property details, or profile."
+description: "Read your RentalReady *owner* (host space) content from the terminal via the bundled `rr` command — property info, current-month KPIs (occupancy, net revenue, ADR, current guest), and the full reservations financial breakdown (rental revenue, commission, cleaning, platform/payment fees, tourist tax, net revenue) with per-period totals, filterable by platform and date. RentalReady's owner portal (pms.rentalready.io) is a server-rendered Django app behind a two-factor session login with NO owner-facing JSON API (the /api/v* DRF endpoints are manager-only and 403 for owners), so the CLI authenticates exactly like the owner's browser — reusing the Django `sessionid` cookie read straight from a locally logged-in Chromium browser (Chrome/Arc/Brave/Edge/Dia) by decrypting its cookie store with the macOS keychain key (the notion-cli trick) — and parses the host-space HTML into structured data. Every read command supports --json. Use when the user wants to read their RentalReady owner data: reservations, earnings/revenue, occupancy, property details, or profile."
 ---
 
 # rentalready-cli
@@ -28,7 +28,7 @@ If `rr` is not on `$PATH`, run `<skill-dir>/bin/rr` (a symlink to
 Preferred — automatic extraction from a logged-in browser:
 
 ```bash
-rr login           # tries Chrome/Arc/Brave/Edge, first valid session wins
+rr login           # tries Chrome/Arc/Brave/Edge/Dia, first valid session wins
 rr doctor          # show which sessions were found and which resolved
 ```
 
@@ -161,7 +161,7 @@ surface is the HTML "host space" (`/authentification/host_*` and
 Rather than re-implement the 2FA login wizard, the CLI authenticates exactly
 like the owner's browser — with the Django **`sessionid` cookie**. It reads that
 cookie **straight from a locally logged-in Chromium browser** (Chrome, Arc,
-Brave, Edge) by decrypting the cookie store with the app's **macOS keychain
+Brave, Edge, Dia) by decrypting the cookie store with the app's **macOS keychain
 key** (the same approach as `notion-cli`). Nothing to paste; you only log in
 again in the browser when the session expires (~14 days).
 
