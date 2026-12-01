@@ -22,7 +22,7 @@ role). So this tool authenticates exactly like the owner's browser — with the
 Django `sessionid` cookie — and parses the host-space HTML into structured data.
 
 The session cookie is read straight from a locally logged-in Chromium browser
-(Chrome/Arc/Brave/Edge) by decrypting its cookie store with the app's macOS
+(Chrome/Arc/Brave/Edge/Dia) by decrypting its cookie store with the app's macOS
 keychain key — the same trick notion-cli uses — so there is nothing to paste and
 no need to re-implement the 2FA login flow. `RENTALREADY_SESSIONID` overrides.
 """
@@ -74,13 +74,14 @@ COOKIE_SOURCES = [
     ("arc", "~/Library/Application Support/Arc/User Data/Default/Cookies", "Arc Safe Storage"),
     ("brave", "~/Library/Application Support/BraveSoftware/Brave-Browser/Default/Cookies", "Brave Safe Storage"),
     ("edge", "~/Library/Application Support/Microsoft Edge/Default/Cookies", "Microsoft Edge Safe Storage"),
+    ("dia", "~/Library/Application Support/Dia/User Data/Default/Cookies", "Dia Safe Storage"),
 ]
 
 # How to get a session back, for a terminal and for Claude Desktop alike. The
 # keychain prompt is named because denying it looks exactly like being logged out.
 LOGIN_HINT = (
     "Sign in to the owner portal at https://pms.rentalready.io in Chrome (or "
-    "Arc/Brave/Edge), then try again. If macOS asks to let `security` use the "
+    "Arc/Brave/Edge/Dia), then try again. If macOS asks to let `security` use the "
     "browser's \"Safe Storage\" keychain item, click Always Allow."
 )
 

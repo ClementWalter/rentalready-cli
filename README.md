@@ -19,7 +19,7 @@ HTML du « host space » (`/authentification/host_*`, `/host_space/*`).
 Plutôt que de réimplémenter le tunnel de connexion 2FA, la CLI s'authentifie
 comme le navigateur du propriétaire — avec le cookie de session Django
 **`sessionid`**, lu directement depuis un navigateur Chromium connecté (Chrome,
-Arc, Brave, Edge) en déchiffrant son magasin de cookies avec la **clé du
+Arc, Brave, Edge, Dia) en déchiffrant son magasin de cookies avec la **clé du
 trousseau macOS** (comme `notion-cli`). Rien à coller ; tu ne te reconnectes
 dans le navigateur que quand la session expire (~14 jours).
 
@@ -48,7 +48,7 @@ tout. La session est stockée en chmod-600 dans
 
 ## Authentification
 
-- **`rr login`** — extraction automatique depuis Chrome/Arc/Brave/Edge, la
+- **`rr login`** — extraction automatique depuis Chrome/Arc/Brave/Edge/Dia, la
   première session valide gagne.
 - **`rr auth [--sessionid <valeur>]`** — coller le cookie `sessionid`
   (devtools → Application → Cookies → `pms.rentalready.io` → `sessionid`).

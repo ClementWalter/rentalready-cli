@@ -66,6 +66,18 @@ def test_iter_sessionids_reads_the_browser_cookie(monkeypatch, tmp_path, keychai
     assert list(rr.iter_sessionids()) == [("arc", "sid-1")]
 
 
+def test_cookie_sources_include_dia():
+    assert ("dia", "~/Library/Application Support/Dia/User Data/Default/Cookies",
+            "Dia Safe Storage") in rr.COOKIE_SOURCES
+
+
+def test_iter_sessionids_unlocks_dia_with_its_keychain_item(monkeypatch, tmp_path, keychain):
+    store = cookie_store(tmp_path / "Cookies", [("pms.rentalready.io", "sessionid", encrypt("sid-1"))])
+    monkeypatch.setattr(rr, "COOKIE_SOURCES", [("dia", str(store), "Dia Safe Storage")])
+    list(rr.iter_sessionids())
+    assert keychain == ["Dia Safe Storage"]
+
+
 def test_iter_sessionids_skips_the_keychain_when_logged_out(monkeypatch, tmp_path, keychain):
     store = cookie_store(tmp_path / "Cookies", [("pms.rentalready.io", "csrftoken", encrypt("x"))])
     monkeypatch.setattr(rr, "COOKIE_SOURCES", [("chrome", str(store), "Chrome Safe Storage")])
